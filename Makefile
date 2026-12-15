@@ -29,7 +29,7 @@ help:
 	  'Remove install:   make uninstall    Remove uv’s PVM tool; keep development and projects' \
 	  '' \
 	  'Inside make dev: use pvm directly, from any project directory.' \
-	  'Prerequisites and journeys: docs/development.md'
+	  'Prerequisites and journeys: docs/development/README.md'
 
 setup:
 	@uv sync

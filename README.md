@@ -1,26 +1,47 @@
 # PVM — Project Version Management
 
-PVM is version control for your files and folders. It maintains the full history of your work, keeps track of what changed, handles parallel versions, and makes earlier drafts easy to open side by side with your current files.
+PVM keeps a local history of your files and folders. Record a snapshot when you reach a milestone, compare drafts, or open an earlier copy alongside today's work. Keep using the same folders and applications.
 
-PVM works on any folder — whether it's a single document you revise over time, an ongoing folder of files like monthly reports or household records, or a full multi-file project — without filling your drive with duplicate copies.
+Suppose you're revising a report and its budget. Record both before sending them for review. When the figures are final, record just the budget. That snapshot pairs the new figures with the report you sent. Your unfinished edits stay in your working folder.
 
-Your files stay in their normal folders and open in the apps you already use.
+## Install on macOS
 
-## What PVM keeps
+This is an **alpha**. Try it in a new folder or an independent, backed-up copy. PVM works locally for one person and records files only when you ask. Keep a separate backup.
 
-A **snapshot** records the folder at a point you choose. Record the whole folder when the files are ready together, or record just the finished files. If the budget is ready while the proposal is still being edited, the new snapshot pairs the revised budget with the previously recorded proposal. Your unfinished writing stays in the working folder. You can exclude temporary exports or scratch folders from future recordings.
+With [Git](https://git-scm.com/install/mac) and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run these commands in Terminal.
 
-- **Find and compare drafts.** Give a snapshot a short description or a memorable name. Browse the dates and descriptions in history, see which files have changed since your latest recording, or compare two recorded versions.
-- **Open an earlier version.** Copy a snapshot into a separate folder. Its documents, spreadsheets, and supporting files open as ordinary files, even without PVM.
-- **Bring back one file.** Preview a restoration to see what it would replace. Before overwriting any file it tracks, PVM automatically saves a recovery copy so you can undo the restore if needed.
-- **Maintain parallel versions.** A branch gives an edition, tailored variant, major revision, or alternative its own track. Review changes before combining branches and choose what to keep when edits conflict.
+```sh
+uv tool install --python '>=3.11' 'git+https://github.com/pvm-org/pvm.git@main'
+pvm --version
+```
 
-Everything stays local. PVM works offline with no account, subscription, or cloud service required.
+This installs the current GitHub version for your account. You can run `pvm` from any folder. [Check prerequisites, update or uninstall](docs/users/installation.md).
 
-## Learn more
+## Record your first snapshot
 
-- [Guide to using PVM](docs/using-pvm.md)
-- [Installation and first snapshot](docs/candidate-start.md)
-- [How storage works](docs/storage-and-operations.md)
-- [Design](docs/design.md)
-- [Development](docs/development.md)
+[Follow the invitation example](docs/users/getting-started.md) to record two invitations and retrieve the first one. If you already have an independent copy of an ordinary folder, open Terminal there. Avoid existing Git repositories and nested projects. Save your files and pause editing.
+
+```sh
+pvm init
+pvm status
+```
+
+Check the file list. PVM includes supported files by default, including hidden files. [Exclude anything private or temporary](docs/users/everyday-use.md#leave-files-out-of-future-snapshots) before recording.
+
+```sh
+pvm record --description "First draft"
+pvm history
+```
+
+## Work with your history
+
+- [Compare and record changes](docs/users/everyday-use.md) to a whole folder or selected files.
+- [Retrieve an earlier draft or restore one file](docs/users/recovery.md) without losing track of what it replaced.
+- [Keep parallel editions](docs/users/branches-and-merging.md) and review changes before combining them.
+- [Understand storage and limits](docs/users/storage-and-limitations.md), including what to back up.
+
+[All user guides](docs/users/README.md) · [Command reference](docs/users/commands.md) · [Troubleshooting](docs/users/troubleshooting.md)
+
+## Project information
+
+PVM works offline after installation. No account or subscription is required. See the [free use license](LICENSE) for terms and the [contributor guide](CONTRIBUTING.md) for development and testing.

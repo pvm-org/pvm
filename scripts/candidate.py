@@ -24,7 +24,7 @@ def digest(path):
 def inputs():
     files, _ = identity.scan(ROOT / 'pvm')
     result = {'pvm/' + name: value for name, value in files}
-    for name in ('LICENSE', 'pyproject.toml', 'uv.lock', 'scripts/candidate.py', 'docs/candidate-start.md'):
+    for name in ('LICENSE', 'pyproject.toml', 'uv.lock', 'scripts/candidate.py', 'docs/development/bundle.md'):
         path = ROOT / name
         if path.is_symlink() or not path.is_file():
             raise ValueError(f'Candidate input must be an ordinary file: {name}')
@@ -73,7 +73,7 @@ def build(destination):
             if archive.read(license_member) != (source / 'LICENSE').read_bytes():
                 raise ValueError('Packaged license differs from source.')
         shutil.copyfile(source / 'LICENSE', bundle / 'LICENSE')
-        shutil.copyfile(source / 'docs/candidate-start.md', bundle / 'START-HERE.md')
+        shutil.copyfile(source / 'docs/development/bundle.md', bundle / 'START-HERE.md')
         manifest = {'designation': 'local evaluation candidate; not a published release',
                     'application_version': version, 'implementation': implementation,
                     'identity_scheme': identity.SCHEME, 'storage_format': STORAGE_FORMAT_VERSION,

@@ -1,3 +1,5 @@
+[Development guide](README.md) · [Contributor guide](../../CONTRIBUTING.md)
+
 # PVM design
 
 This is the one consolidated statement of what PVM is and the decisions that are still live. It distills the design work that produced this alpha. The original decision records (87 files, December 2026) remain in the source archive; this document does not copy them. When a decision here changes, record the change in `.pm/records/` and update this document to match.
@@ -104,7 +106,7 @@ PVM is a local wrapper around Git for ordinary project folders, built for people
 - Local only: one computer, one user, no remotes, no synchronization, no collaboration.
 - Only saved contents are recorded. Unsaved application edits, open windows, application undo history, and external assets are outside the promise. Recording while an application is changing files does not establish a consistent application-level snapshot.
 - PVM does not promise power-loss durability, repair of corrupted storage, or recovery from maliciously rewritten management state. Keep an independent backup.
-- Tested on Apple Silicon Macs with APFS. Windows is unsupported; other platforms are not qualified. Capacity, fidelity, and failure boundaries are as stated in the candidate guide and the storage contracts; they are tested points, not combined guarantees.
+- Tested on Apple Silicon Macs with APFS. Windows is unsupported; other platforms are not qualified. Capacity, fidelity, and failure boundaries are as stated in the [storage contracts](storage-and-operations.md); they are tested points, not combined guarantees.
 
 ## Deliberately not included
 

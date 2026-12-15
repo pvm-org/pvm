@@ -1,3 +1,5 @@
+[Development guide](README.md) · [Contributor guide](../../CONTRIBUTING.md)
+
 # Current storage and operation contracts
 
 This is the current engineering map for the supported local, PVM-created project boundary. The [design](design.md) states the product decisions; this document states how they are stored and what each operation guarantees.
@@ -68,7 +70,7 @@ Fresh observations at these boundaries are **intentional repetition**. Neither a
 
 - `tests/test_contracts.py`: pure validation, legacy prepared fields, malformed/duplicate/truncated evidence, fixed-scope refusal before publication, conflicting merge coverage, separate source binding, later policy changes, and observed-byte diagnostic interpretation.
 - Record, restoration, switching, merging, branch lifecycle, retention, release, coverage, and immutable-object tests retain fault injection, process-kill, outside-state, missing-object, conditional publication, and survivor-retrieval evidence. The complete gate is `make check`.
-- This is not full power-loss or directory-fsync proof, an atomic filesystem snapshot, arbitrary outside-Git interoperability, a maximum-capacity or broader-platform guarantee, or recovery from maliciously rewritten management state. Save and pause editing; unknown outside state refuses within the established boundary. Historical coverage reconciliation, general residual-safeguard cleanup, and broader storage repair remain deferred. Use [developer workflows](development.md) to test changes to these contracts; do not widen the promise by treating an empty or uncertain observation as proof of safety.
+- This is not full power-loss or directory-fsync proof, an atomic filesystem snapshot, arbitrary outside-Git interoperability, a maximum-capacity or broader-platform guarantee, or recovery from maliciously rewritten management state. Save and pause editing; unknown outside state refuses within the established boundary. Historical coverage reconciliation, general residual-safeguard cleanup, and broader storage repair remain deferred. Use [testing guidance](testing.md) to test changes to these contracts; do not widen the promise by treating an empty or uncertain observation as proof of safety.
 
 ## Refusal and continuation presentation
 
