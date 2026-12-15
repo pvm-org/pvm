@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVM · Project Version Management</title>
+<meta name="description" content="Version control for your files and folders. Record snapshots, compare drafts, and keep parallel editions in the apps you already use.">
+<link rel="canonical" href="https://pvm-org.github.io/pvm/">
+<link rel="icon" href="./folder.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="./"><img src="./folder.svg" width="32" height="32" alt="">PVM</a>
+<nav aria-label="Main navigation"><a href="#practice">Snapshots</a><a href="#start">Getting started</a><a href="https://github.com/pvm-org/pvm">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main">
+<section class="intro wrap" aria-labelledby="title"><div>
+<p class="eyebrow">Project Version Management</p>
+<h1 id="title">Version control for your files and folders.</h1>
+<p class="lead">PVM keeps track of what changed between the snapshots you record. Open earlier drafts side by side with your current files, or keep parallel versions for different editions. Your files stay in their normal folders and open in the apps you already use.</p>
+<a class="button" href="#practice">Explore snapshots <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="plate"><div class="folder"><div class="foldername">Quarterly review</div>
+<ul class="files"><li>Report.docx</li><li>Budget.xlsx</li></ul></div>
+<ol class="trail"><li><small>First snapshot · Both files</small>Report and budget for review</li><li><small>Next snapshot · Budget only</small>Original report, revised figures</li><li><small>Working folder</small>Report edits still in progress</li></ol>
+<figcaption>Recording the finished budget keeps the last recorded report with it. The unfinished report stays in your working folder.</figcaption></figure></section>
+<section id="practice" class="chapter wrap" aria-labelledby="snapshots"><h2 id="snapshots">A history that fits the folder</h2>
+<p class="intro-copy">A single policy document may go through months of revisions. A quarterly report, its figures and its presentation may all need to go out together. A snapshot keeps a point you choose in the life of either folder.</p>
+<div class="steps"><article><h3>Record what’s ready</h3><p>Record the whole folder at a milestone, or just the files you’ve finished. Leave temporary exports and scratch folders out of future snapshots.</p></article>
+<article><h3>Read drafts side by side</h3><p>Browse the dates and notes in your history, or ask for a snapshot by name. Compare two recorded versions to see which files changed. Copy an available version into a separate folder to open, print or share its files.</p></article>
+<article><h3>Restore a single file</h3><p>Sometimes all you need is the earlier spreadsheet. Preview what restoring it would change. Before replacing a tracked file, PVM preserves its saved contents in a recovery version you can return to.</p></article></div></section>
+<section class="band"><div class="wrap split"><div><h2>Parallel editions, with a common history</h2><p>A regional edition may start with the same report and need different figures from then on. PVM gives each edition a separate track, called a branch.</p></div>
+<div class="prose"><p>Use a branch for a tailored proposal, a major revision or an alternative approach. You can keep the versions separate or review a merge. If two edits conflict, you decide how to resolve them before recording the combined result.</p>
+<p>Your history stays local. After installation PVM works offline without an account, subscription or cloud service. A folder copied out of history can be used without PVM.</p></div></div></section>
+<section id="start" class="wrap chapter split"><div><h2>Getting started</h2><p>PVM runs in Terminal. The current alpha candidate is <code>0.2.0a2</code>. There is no public download yet. PVM is source-available proprietary freeware for personal, educational, professional and internal business use. <a href="https://github.com/pvm-org/pvm/blob/main/LICENSE">Read the license</a>.</p>
+<p>The <a href="https://github.com/pvm-org/pvm/blob/main/docs/candidate-start.md">installation and first-snapshot guide</a> covers the candidate bundle, Git and uv prerequisites, and opening your first earlier copy. Already using PVM? See the <a href="https://github.com/pvm-org/pvm/blob/main/docs/using-pvm.md">folder and history guide</a>.</p></div>
+<div class="routes"><h3>Before trying your own files</h3><p>Use a separate, backed-up copy. Save affected files and pause editing during recording or restoration. Unsaved edits, external assets and some filesystem metadata fall outside a snapshot. History and separately retrieved copies use disk space.</p>
+<p>Testing covers Apple Silicon Macs with APFS. Windows is unsupported. See the <a href="https://github.com/pvm-org/pvm/blob/main/docs/phase5-closure.md#tested-operating-envelope">tested conditions and limits</a>.</p></div></section>
+</main><footer><div class="wrap"><strong>PVM</strong><span>© 2026 Cory Jones</span><a href="https://github.com/pvm-org/pvm/tree/main/docs">Documentation</a><a href="https://github.com/pvm-org/pvm">Source on GitHub</a></div></footer>
+</body></html>

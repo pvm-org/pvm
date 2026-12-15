@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Optional source launcher; use Python 3.11+ or the checkout's uv environment."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pvm.cli import main
+
+raise SystemExit(main())

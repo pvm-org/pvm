@@ -1,0 +1,19 @@
+[project]
+name = "pvm"
+version = "0.2.0a2"
+license = "LicenseRef-PVM-Free-Use"
+license-files = ["LICENSE"]
+description = "Local project version management — bounded prototype"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pvm = "pvm.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+source-exclude = ["**/.DS_Store"]
