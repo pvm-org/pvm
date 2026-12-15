@@ -1,6 +1,6 @@
-# Install the alpha and record a first snapshot
+# Install from the repository and record a first snapshot
 
-PVM currently runs in Terminal. Version `0.2.0a2` is a local alpha candidate with no public download yet. Use this guide with a candidate bundle supplied to you. The included LICENSE describes free use and the rights reserved in the software.
+PVM currently runs in Terminal. Version `0.2.0a2` is an alpha candidate with no packaged public release. This guide installs a snapshot from the PVM GitHub repository. The included LICENSE describes free use and the rights reserved in the software.
 
 In a separate, backed-up folder, you'll record two drafts of a meeting invitation, open the first beside the second, then restore the earlier wording and retrieve the work it replaced.
 
@@ -15,27 +15,38 @@ uv --version
 git --version
 ```
 
-The install below asks uv for Python 3.12; uv can download it if needed, requiring network access. PVM has no third-party Python runtime dependencies. Working offline requires the interpreter and uv to be available already. Check the actual interpreter version in diagnostics; a newer patch is not automatically qualified. Existing applications remain necessary to open their own document formats.
+The install below asks uv for Python 3.12; uv can download it if needed, requiring network access. PVM has no third-party Python runtime dependencies. Working offline requires the interpreter, uv, and a clone of the repository to be available already. Check the actual interpreter version in diagnostics; a newer patch is not automatically qualified. Existing applications remain necessary to open their own document formats.
 
-Your supplied folder should contain one wheel (a file ending in `.whl`), `manifest.json`, `SHA256SUMS`, `LICENSE`, and this guide. Keep the files together.
+## Clone and install separately
 
-## Check and install separately
-
-In a new Terminal session, change into the supplied candidate folder. Inspect `manifest.json` and compare its version, full implementation fingerprint, and source revision with the expected identity supplied with the candidate. Then:
+In a new Terminal session, clone the official repository into a new folder. If you were given an expected commit, check out that exact commit before installing; otherwise this clones the current default branch. The branch can change, so record the commit you install. A commit ID identifies the source revision but is not a signature or proof of publisher authenticity.
 
 ```sh
-shasum -a 256 -c SHA256SUMS
-candidate_bundle="$PWD"
+git clone https://github.com/pvm-org/pvm.git "$HOME/pvm-evaluation"
+cd "$HOME/pvm-evaluation"
 ```
 
-Every entry must report `OK`. Stop on a mismatch. These hashes check integrity against this manifest; a replaced bundle and manifest could agree. They are not a signature or proof of publisher authenticity.
+If selecting an expected commit, check it out now:
+
+```sh
+git checkout EXPECTED_COMMIT
+```
+
+Replace `EXPECTED_COMMIT` with the full commit ID you were given. Then record the installed revision and check the clone is clean:
+
+```sh
+git rev-parse HEAD
+git status --short
+```
+
+The status should be empty in a fresh clone.
 
 Keep the evaluation installation separate from any existing PVM. The following variables affect this Terminal session only. If this evaluation directory already contains another installation, inspect it before replacing it; choose a different directory to preserve it.
 
 ```sh
 export UV_TOOL_DIR="$HOME/.local/share/pvm-evaluation/tools"
 export UV_TOOL_BIN_DIR="$HOME/.local/share/pvm-evaluation/bin"
-uv tool install --python 3.12 --reinstall --no-cache --link-mode copy "$candidate_bundle"/pvm-*.whl
+uv tool install --python 3.12 --reinstall --no-cache --link-mode copy "$PWD"
 PVM="$UV_TOOL_BIN_DIR/pvm"
 "$PVM" --version
 "$PVM" --diagnostics
@@ -43,11 +54,11 @@ PVM="$UV_TOOL_BIN_DIR/pvm"
 
 uv may warn that this evaluation bin directory is not on PATH. That is expected here: `"$PVM"` runs it directly, without changing your shell profile or replacing another PVM command.
 
-Use `"$PVM"` in this session to select this exact installation. A plain `pvm` may select a different installed or development implementation. Diagnostics must say `context: installed`, with `checkout: null`; application version and full `implementation` must match the manifest. Its `storage_format` reports the newest project format this implementation supports, not the format of every project. An installed wheel normally has no source revision in diagnostics: the bundle manifest supplies that provenance. Keep the bundle for identification and replacement.
+Use `"$PVM"` in this session to select this exact installation. A plain `pvm` may select a different installed or development implementation. Diagnostics must say `context: installed`, with `checkout: null`; check that the application version matches the cloned checkout's `pyproject.toml`. Its `storage_format` reports the newest project format this implementation supports, not the format of every project. Diagnostics for an installed tool do not include the source revision; keep the clone and the commit ID you recorded for identification and replacement. The installed tool is a snapshot, not a live link to the checkout.
 
 ## Your first project
 
-Create an ordinary folder with a unique name, outside the candidate folder. This example assumes `Community exhibition` and its sibling copy folders do not already exist:
+Create an ordinary folder with a unique name, outside the repository clone. This example assumes `Community exhibition` and its sibling copy folders do not already exist:
 
 ```sh
 mkdir "$HOME/Community exhibition"
@@ -105,7 +116,7 @@ Open that retrieved invitation and verify the displaced saved edit. This is a se
 "$PVM" --diagnostics
 ```
 
-If Git cannot be found, check `git --version` and its installation/PATH before retrying; changing the PVM wheel does not install Git. If copying refuses an existing destination, choose a new sibling folder; do not delete an earlier copy just to retry.
+If Git cannot be found, check `git --version` and its installation/PATH before retrying. If copying refuses an existing destination, choose a new sibling folder; do not delete an earlier copy just to retry.
 
 If an operation refuses or is interrupted, save its output and inspect `status`. Follow the operation-specific continuation instructions; do not delete management files or substitute outside Git writes. Stop, cancel, and continue mean different things. Missing or uncertain protection can require stopping rather than proceeding. If you choose to report a problem, describe the command and outcome without sharing private project contents. Include your intended outcome and whether editing was paused. Diagnostics contain local paths; redact personal names and paths before sharing outside your private contact. No public support service is established yet.
 
@@ -130,14 +141,23 @@ cd "$HOME/Community exhibition"
 "$PVM" status
 ```
 
-Set these selectors before replacement or removal; otherwise uv may target another tool installation. Check the next supplied bundle's checksums and manifest first. Install its explicit wheel path with the same isolated command:
+Set these selectors before replacement or removal; otherwise uv may target another tool installation. Before updating, check the clone:
 
 ```sh
-uv tool install --python 3.12 --reinstall --no-cache --link-mode copy /absolute/path/to/next-candidate.whl
+cd "$HOME/pvm-evaluation"
+git status --short
+```
+
+Proceed only if the status is empty. Then update the default branch and reinstall its snapshot:
+
+```sh
+git pull --ff-only
+git rev-parse HEAD
+uv tool install --python 3.12 --reinstall --no-cache --link-mode copy "$PWD"
 "$PVM" --diagnostics
 ```
 
-Replacement changes the application, not project storage. It does not downgrade promoted projects. An older implementation must refuse a newer unsupported project format. There is no automatic updater, guaranteed application rollback, or project-format downgrade. Keep backups and known artifact identities; retry a failed install explicitly rather than assuming it completed.
+If the checkout has local changes, stop and inspect them rather than pulling over them. For a pinned revision, check out the intended commit instead of pulling the default branch. Replacement changes the application, not project storage. It does not downgrade promoted projects. An older implementation must refuse a newer unsupported project format. There is no automatic updater, guaranteed application rollback, or project-format downgrade. Keep backups and the installed commit ID; retry a failed install explicitly rather than assuming it completed.
 
 To uninstall only the evaluation tool:
 
@@ -145,4 +165,4 @@ To uninstall only the evaluation tool:
 uv tool uninstall pvm
 ```
 
-This removes its launcher and tool environment, not your projects, retrieved folders, candidate bundle, independent backup, or any PVM in another tool directory. Close the Terminal session to discard these temporary variables. Do not remove project management contents as an uninstall step.
+This removes its launcher and tool environment, not your projects, retrieved folders, repository clone, independent backup, or any PVM in another tool directory. Close the Terminal session to discard these temporary variables. Do not remove project management contents as an uninstall step.
