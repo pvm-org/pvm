@@ -1,1 +1,1 @@
-"""PVM's bounded local record/inspect/retrieve prototype."""
+"""Local version control for files and folders."""

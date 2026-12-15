@@ -132,7 +132,7 @@ def valid_name(name):
     try:
         name.encode("utf-8")
     except UnicodeError as exc:
-        raise Error("This prototype requires UTF-8-representable filenames.") from exc
+        raise Error("PVM requires file names that can be represented in UTF-8.") from exc
 
 
 def check_names(names):

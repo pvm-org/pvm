@@ -2,7 +2,7 @@
 
 # PVM design
 
-This is the one consolidated statement of what PVM is and the decisions that are still live. It distills the design work that produced this alpha. The original decision records (87 files, December 2026) remain in the source archive; this document does not copy them. When a decision here changes, record the change in `.pm/records/` and update this document to match.
+This document explains PVM’s current design decisions. The original 87 decision records from December 2026 remain in the source archive. When a decision here changes, record the change in `.pm/records/` and update this document to match.
 
 ## The product in one paragraph
 
@@ -110,4 +110,4 @@ PVM is a local wrapper around Git for ordinary project folders, built for people
 
 ## Deliberately not included
 
-These were considered and are not part of this alpha: comprehensive operation undo, background or automatic recording, history rewriting, reversal of a particular recorded change as its own operation, simultaneous working folders for one project, detailed per-file tracing, and format-aware comparison or merging. Supplementary capabilities (richer comparison, tracing) may follow; the larger departures (undo, background recording, history rewriting) would need specific justification first.
+PVM leaves recording under user control and works with one working folder per project. It does not offer background recording, a general undo command, history rewriting, reversal of a recorded change as a separate operation, detailed per-file tracing or format-specific comparison and merging.

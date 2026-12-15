@@ -2,7 +2,7 @@
 
 # Record two drafts and open the first
 
-An invitation goes out on Friday. Then the date moves to Saturday. By the end of this example you'll have both drafts open side by side, with Saturday still in your working folder.
+You invited friends over for Friday, then moved the gathering to Saturday. In this example you’ll record both dates and open the original invitation without changing the revised one.
 
 ## 1. Start in a new folder
 
@@ -25,7 +25,7 @@ pvm record --description "Original invitation"
 pvm name "First draft" --from main
 ```
 
-The description is a note in history. The name `First draft` gives you a permanent way to refer to this snapshot until you rename or remove the name.
+The description is a note in history. The name `First draft` stays with this snapshot as you record later changes.
 
 ## 3. Change the date
 

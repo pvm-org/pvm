@@ -2,24 +2,24 @@
 
 # Install PVM on macOS
 
-Install PVM once for your account. You can then use it from any folder in Terminal without downloading a separate source folder or activating a Python environment.
+Install PVM once for your account, then run `pvm` from any folder in Terminal. You can keep working in the apps you already use.
 
 ## Check your Mac
 
-PVM is an alpha tested on Apple Silicon Macs with APFS. Windows is unsupported. Linux has not been validated. Use a separate, backed-up copy when trying your own files.
+These instructions are for macOS. PVM has been tested on Apple Silicon Macs with APFS. Windows is unsupported. Linux has not been verified.
 
-Open Terminal and check for both tools.
+PVM uses Git to store history locally and uv to install the command. Open Terminal and check that both are available.
 
 ```sh
 git --version
 uv --version
 ```
 
-If either command is missing, follow the installation instructions for [Git](https://git-scm.com/install/mac) or [uv](https://docs.astral.sh/uv/getting-started/installation/), then reopen Terminal. Keep Git installed. PVM uses it for local storage. Branches require a recent Git with transactional symbolic reference support. Git 2.54.0 was tested.
+If either command is missing, follow the installation instructions for [Git](https://git-scm.com/install/mac) or [uv](https://docs.astral.sh/uv/getting-started/installation/), then reopen Terminal. Keep Git installed after setup. If you use branches, choose a recent Git version such as 2.54.0.
 
 ## Install and verify
 
-This installs the current `main` branch from GitHub. It can change between installs. You'll need internet access. uv can download a suitable Python interpreter (3.11 or later) and build tools.
+Connect to the internet and run the commands below. uv installs PVM directly from GitHub and can download Python 3.11 or later and any required build tools.
 
 ```sh
 uv tool install --python '>=3.11' 'git+https://github.com/pvm-org/pvm.git@main'
@@ -28,7 +28,7 @@ pvm --version
 
 Expect a version number followed by a short identifier in parentheses. If Terminal can't find PVM, follow uv's instructions for adding its executable folder to your PATH, reopen Terminal and try again. [Check which copy runs](troubleshooting.md#terminal-cannot-find-pvm-or-runs-an-older-copy) if the result is unexpected.
 
-**Next** — [Record your first snapshot](getting-started.md). You can work offline once installation is complete.
+You can now work offline. [Start with your own folder](everyday-use.md) or [follow the invitation example](getting-started.md).
 
 ## Update PVM
 

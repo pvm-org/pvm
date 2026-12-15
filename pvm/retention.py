@@ -244,7 +244,7 @@ class Inventory:
                 value["issues"].append("Detached released evidence: " + str(exc))
         if not value["anchors"]:
             value["issues"].append("Capture protection was removed by an explicit release; ordinary PVM retrieval is unavailable. Physical objects may still exist."
-                                   if version in self.evidence else "Prototype capture reference missing or not observed; other commitments are not thereby ended.")
+                                   if version in self.evidence else "PVM could not find the capture reference. Other preservation commitments still apply.")
         _, commit_error = self.commit(version)
         if commit_error:
             value["availability"] = "unavailable"

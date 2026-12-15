@@ -1,12 +1,29 @@
 # PVM — Project Version Management
 
-PVM keeps a local history of your files and folders. Record a snapshot when you reach a milestone, compare drafts, or open an earlier copy alongside today's work. Keep using the same folders and applications.
+PVM is version control for your files and folders. It keeps a history of the versions you record, shows you what changed, handles parallel versions, and makes earlier drafts easy to open side by side with your current files.
 
-Suppose you're revising a report and its budget. Record both before sending them for review. When the figures are final, record just the budget. That snapshot pairs the new figures with the report you sent. Your unfinished edits stay in your working folder.
+You can use PVM for a single document you revise over time, a folder of monthly reports or household records, or a project with dozens of related files. You decide when to record a version. PVM can reuse unchanged files across versions, so you don't need to duplicate the whole folder at every milestone.
+
+Your files stay in their normal folders and open in the apps you already use. Everything stays local. Once installed, PVM works offline without an account, subscription or cloud service.
+
+[Install PVM](#install-on-macos) · [Record your first snapshot](#record-your-first-snapshot) · [Browse the user guide](docs/users/README.md)
+
+## What you can do with PVM
+
+- **[Find and compare drafts.](docs/users/everyday-use.md)** Browse your history by date and description. Give important versions names like “Sent for review” so you can find them again. See what changed since your last recording or compare two earlier versions.
+- **[Open an earlier version.](docs/users/recovery.md)** Copy a version into a separate folder and open its files alongside your current work. You can print or share the copy with someone who doesn't use PVM.
+- **[Bring back one file.](docs/users/recovery.md#restore-one-file)** Preview what would change before restoring an earlier spreadsheet or document. PVM protects the saved work it replaces so you can retrieve it again.
+- **[Maintain parallel versions.](docs/users/branches-and-merging.md)** Give a regional edition, a tailored proposal or a major revision its own line of history, called a branch. Keep the versions separate or review and combine their changes. When edits conflict, you decide what to keep.
+
+## How snapshots work
+
+A **snapshot** records a folder at a point you choose. You can record the whole folder together or just the files that are ready.
+
+Suppose you send a report and its budget for review. You record both files together. A week later, the figures are final but you're still rewriting the report. Record just the budget and the new snapshot pairs the revised figures with the report you sent for review. Your unfinished writing stays in the working folder.
+
+You can also [exclude temporary exports and scratch folders](docs/users/everyday-use.md#leave-files-out-of-future-snapshots) from future snapshots.
 
 ## Install on macOS
-
-This is an **alpha**. Try it in a new folder or an independent, backed-up copy. PVM works locally for one person and records files only when you ask. Keep a separate backup.
 
 With [Git](https://git-scm.com/install/mac) and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run these commands in Terminal.
 
@@ -15,33 +32,28 @@ uv tool install --python '>=3.11' 'git+https://github.com/pvm-org/pvm.git@main'
 pvm --version
 ```
 
-This installs the current GitHub version for your account. You can run `pvm` from any folder. [Check prerequisites, update or uninstall](docs/users/installation.md).
+This installs PVM for your account. You can run `pvm` from any folder. [Check requirements, update or uninstall](docs/users/installation.md).
 
 ## Record your first snapshot
 
-[Follow the invitation example](docs/users/getting-started.md) to record two invitations and retrieve the first one. If you already have an independent copy of an ordinary folder, open Terminal there. Avoid existing Git repositories and nested projects. Save your files and pause editing.
+Open Terminal in the folder you want to manage. Choose an ordinary local folder outside any existing Git repository or PVM project. Save your documents and pause editing while PVM runs.
 
 ```sh
 pvm init
 pvm status
 ```
 
-Check the file list. PVM includes supported files by default, including hidden files. [Exclude anything private or temporary](docs/users/everyday-use.md#leave-files-out-of-future-snapshots) before recording.
+Check the file list. PVM includes supported files by default, including hidden files. Exclude anything you want to leave out, then record the folder.
 
 ```sh
 pvm record --description "First draft"
 pvm history
 ```
 
-## Work with your history
+After your next edit, save the file and run `pvm compare` to see what changed. For a complete walkthrough, [record two drafts of an invitation and open the first](docs/users/getting-started.md).
 
-- [Compare and record changes](docs/users/everyday-use.md) to a whole folder or selected files.
-- [Retrieve an earlier draft or restore one file](docs/users/recovery.md) without losing track of what it replaced.
-- [Keep parallel editions](docs/users/branches-and-merging.md) and review changes before combining them.
-- [Understand storage and limits](docs/users/storage-and-limitations.md), including what to back up.
+## Documentation
 
-[All user guides](docs/users/README.md) · [Command reference](docs/users/commands.md) · [Troubleshooting](docs/users/troubleshooting.md)
+[User guide](docs/users/README.md) · [Command reference](docs/users/commands.md) · [Storage and backups](docs/users/storage-and-limitations.md) · [Troubleshooting](docs/users/troubleshooting.md)
 
-## Project information
-
-PVM works offline after installation. No account or subscription is required. See the [free use license](LICENSE) for terms and the [contributor guide](CONTRIBUTING.md) for development and testing.
+For information about the project, see the [free use license](LICENSE) and [contributor guide](CONTRIBUTING.md).

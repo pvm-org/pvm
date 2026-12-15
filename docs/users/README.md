@@ -1,11 +1,11 @@
 # Using PVM
 
-PVM records versions of a folder you choose. You decide when a draft is worth keeping. You can return to it even after you change or delete files.
+PVM keeps a history of the versions you record. A snapshot can hold a single document or a whole folder of related files. You can return to an earlier draft even after you edit or delete the working file.
 
 ## First time here?
 
 1. [Install PVM](installation.md) on your Mac and check that Terminal can find it.
-2. [Record two drafts](getting-started.md) and open the earlier one in a separate folder.
+2. [Start with your own files](everyday-use.md) or [record two drafts of an invitation](getting-started.md) and open the earlier one.
 3. [Learn the terms](concepts.md) you'll see in history and command output.
 
 ## What do you want to do?

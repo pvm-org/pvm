@@ -6,7 +6,7 @@ PVM stores history in a hidden `.git` folder inside your project. Losing that fo
 
 ## Before choosing a folder
 
-Use a local folder on one computer, with one person making changes. PVM has no remote backup, synchronization or collaboration service. Start with a new folder or an independent copy. Existing Git repositories and nested projects are unsupported. Avoid modifying Git data directly.
+Choose a new or existing local folder. PVM manages one working folder for one person on one computer. It provides no remote backup or synchronization. Choose a folder outside existing Git repositories and other PVM projects. Nested projects are unsupported. Leave the hidden `.git` folder intact and let PVM manage it.
 
 | PVM can keep | What to check yourself |
 | --- | --- |

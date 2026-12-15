@@ -4,7 +4,9 @@
 
 ## Start with your own files
 
-Make an independent, backed-up copy of an ordinary folder. Check the [file limits](storage-and-limitations.md) first. Open Terminal in the copy. You can type `cd` followed by a space, drag the folder from Finder into Terminal and press Return.
+Choose the folder that holds the files you want to manage. It can already contain documents, spreadsheets, images and subfolders. Use a local folder outside any Git repository or other PVM project. [Check which files PVM keeps and how to back up your history](storage-and-limitations.md).
+
+Open Terminal in that folder. You can type `cd` followed by a space, drag the folder from Finder into Terminal and press Return.
 
 ```sh
 pvm init

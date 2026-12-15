@@ -1,4 +1,4 @@
-"""Small command surface for the first working loop."""
+"""Command-line interface for PVM."""
 import argparse
 import difflib
 import json
@@ -29,7 +29,7 @@ def visible(value):
 
 def parser():
     result = argparse.ArgumentParser(
-        prog="pvm", description="Local project versions — prototype for disposable folders or independent copies.",
+        prog="pvm", description="Version control for your files and folders. Record snapshots, compare drafts and retrieve earlier versions locally.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Everyday use:
   Begin in an existing project folder: init -> status -> record.
@@ -147,7 +147,7 @@ Coverage includes supported contents by default; exclusions are deliberate. Insp
     resolve.add_argument("--only", action="append", required=True, help="Literal root-relative conflicted file; repeat for independent files. Deliberate absence is supported.")
     resolve.add_argument("--use", choices=("source", "receiving"), help="Protect displaced candidate work, apply the fixed input's whole-file alternative, then accept it.")
     name = commands.add_parser("name", help="List or manage fixed names for recorded versions; never record working contents.",
-                               epilog="First assignment enables project format 3; older implementations refuse it. Removing a name never releases retained contents in this increment.")
+                               epilog="The first name requires project format 3 or newer. Older PVM versions may no longer open the folder. Removing a name leaves other names and branch history intact.")
     action = name.add_mutually_exclusive_group()
     action.add_argument("label", nargs="?", help="Assign this name to exactly one --id or --from source.")
     action.add_argument("--rename", metavar="OLD", help="Rename one version name, preserving its fixed identity.")

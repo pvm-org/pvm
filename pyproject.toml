@@ -3,7 +3,7 @@ name = "pvm"
 version = "0.2.0a2"
 license = "LicenseRef-PVM-Free-Use"
 license-files = ["LICENSE"]
-description = "Local project version management — bounded prototype"
+description = "Local version control for your files and folders"
 requires-python = ">=3.11"
 dependencies = []
 

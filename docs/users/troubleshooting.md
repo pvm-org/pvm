@@ -16,7 +16,7 @@ If uv lists PVM but Terminal cannot find it, follow uv's PATH instructions or ru
 
 Check `pwd` to see which folder you're in. Initialize an ordinary folder outside any existing Git repository or PVM project. If the folder already belongs to PVM, try `pvm status`. Never delete an existing `.git` folder to force initialization.
 
-If initialization worked but branching reports missing Git support, check `git --version` against the [tested setup](installation.md#check-your-mac). If PVM reports an unsupported project format, use a compatible newer version.
+If you can initialize a folder but PVM reports missing Git support for branching, check `git --version`. Branches require Git with transactional symbolic reference support. [Update Git](installation.md#check-your-mac) and reopen Terminal. If PVM reports an unsupported project format, use a compatible newer version.
 
 ## A file is missing from a snapshot
 

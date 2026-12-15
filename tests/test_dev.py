@@ -66,7 +66,7 @@ class DeveloperTests(unittest.TestCase):
         resource = self.checkout / "pvm/new resource.bin"
         resource.write_bytes(b"Uncommitted runtime resource\0")
         cli = self.checkout / "pvm/cli.py"
-        cli.write_text(cli.read_text().replace("Local project versions", "Edited development implementation"))
+        cli.write_text(cli.read_text().replace("Version control for your files and folders", "Edited development implementation"))
         self.assertIn("Edited development implementation", self.run_command(self.development, "--help", cwd=self.project).stdout)
         self.assertNotIn("Edited development implementation", self.run_command(self.installed, "--help", cwd=self.project).stdout)
         changed = self.info(self.development)
